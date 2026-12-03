@@ -1,0 +1,301 @@
+generator client {
+  provider = "prisma-client"
+  output   = "./generated"
+  runtime  = "bun"
+  previewFeatures = ["partialIndexes"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// Amounts are atomic strings everywhere (USDC 6 dp, HBAR tinybar); never floats.
+
+// x402 payment, written PENDING by the paid handler and promoted by onAfterSettle.
+model Payment {
+  id        String   @id @default(cuid())
+  txId      String   @unique // settlement tx id, known before settle (feePayer@validStart)
+  route     String
+  payer     String
+  payTo     String
+  asset     String
+  amount    String
+  status    String // PENDING | SETTLED | FAILED
+  refType   String // AUDIT | PREMORTEM | ENROLLMENT | CLAIM
+  refId     String
+  error     String?
+  createdAt DateTime @default(now())
+  settledAt DateTime?
+
+  @@index([refType, refId])
+}
+
+// Immutable account genesis facts; cached forever.
+model Origin {
+  account     String   @id
+  creator     String?
+  firstFunder String?
+  createdTs   String
+  publicKey   String?
+  raw         Json
+  fetchedAt   DateTime @default(now())
+
+  @@index([publicKey])
+  @@index([creator])
+  @@index([firstFunder])
+}
+
+model Audit {
+  id             String    @id @default(cuid())
+  account        String
+  agentId        String?
+  ledgerTopicId  String?
+  endpointUrl    String?
+  payer          String
+  feeTxId        String    @unique
+  status         String // PENDING_PAYMENT | queued | running | done | untied | failed
+  attempts       Int       @default(0)
+  lockedAt       DateTime?
+  lastError      String?
+  books          Json?
+  patterns       Json?
+  reconciliation Json?
+  testBuy        Json?
+  opinion        String? // CLEAN | QUALIFIED | ADVERSE
+  figures        Json?
+  findings       Json?
+  hashes         Json?
+  opinionSeq     Int?
+  opinionTxId    String?
+  feedbackTx     String?
+  feedbackFile   String?   @db.Text // exact bytes served at /feedback/:auditId.json; feedbackHash = keccak256 of these
+  model          String?
+  createdAt      DateTime  @default(now())
+  finishedAt     DateTime?
+
+  replies AuditFeedback[]
+
+  @@index([account])
+  @@index([status, createdAt])
+}
+
+// Free replies to the 2-question validation prompt carried by every opinion (BUILD_PLAN section 7).
+model AuditFeedback {
+  id        String   @id @default(cuid())
+  auditId   String
+  useful    Int // 1..5
+  wouldPay  Boolean
+  note      String?
+  client    String // keyed hash of the client IP: one reply per client per audit, never the raw IP
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  audit Audit @relation(fields: [auditId], references: [id])
+
+  @@unique([auditId, client])
+  @@index([createdAt])
+}
+
+model Enrollment {
+  id              String   @id @default(cuid())
+  account         String   @unique
+  agentId         String
+  owner           String // EVM address of ownerOf(agentId) at enrollment
+  ownerAccount    String? // Hedera account behind owner, for CONSENT payer checks
+  ledgerTopicId   String
+  hbarAllowance   String
+  usdcAllowance   String
+  feeTxId         String   @unique
+  status          String // PENDING_PAYMENT | PAYMENT_FAILED | ACTIVE | NOTICE | IN_CASE | CLOSED
+  noticeAt        DateTime? // missed-heartbeat notice issued; cleared by the next heartbeat
+  lastHeartbeatTs String?
+  lastRunwayHours Float?
+  revokedAt       DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([status])
+  // One live enrollment per ERC-8004 identity.
+  @@unique([agentId], map: "Enrollment_agentId_live_key", where: raw("status IN ('PENDING_PAYMENT', 'ACTIVE', 'NOTICE', 'IN_CASE')"))
+}
+
+model Case {
+  id             String    @id @default(cuid())
+  enrollmentId   String
+  account        String
+  agentId        String
+  trigger        String // VOLUNTARY | MISSED_HEARTBEATS | INSOLVENT | REVOKED
+  triggerDetail  Json?
+  status         String // OPEN | TURNOVER | CLAIMS | RULED | DECIDED | AUCTION | CONSENT | CLOSED | FAILED
+  estateAccount  String?
+  turnover       Json?
+  claimsCloseAt  DateTime?
+  chapter        String? // 7 | 11
+  decision       Json?
+  auction        Json? // {shares, auction, endBlock, winner, proceedsMicro}
+  successorEvm   String?
+  consentTs      String?
+  closeTxId      String?
+  closeResult    Json?
+  lastError      String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  claims  Claim[]
+  payouts Payout[]
+  events  DocketEvent[]
+
+  @@index([status, createdAt])
+  @@index([account])
+  @@index([enrollmentId, createdAt])
+  @@index([createdAt, id]) // GET /chapter/cases keyset order
+}
+
+model Claim {
+  id            String   @id @default(cuid())
+  caseId        String
+  claimant      String
+  source        String // PRELOAD | FILED
+  cls           String? // CUSTOMER | SUPPLIER | SUBORDINATED
+  amountAtomic  String
+  asset         String   @default("USDC")
+  evidence      Json
+  note          String?
+  feeTxId       String?  @unique
+  status        String // PENDING_PAYMENT | PAYMENT_FAILED | FILED | SUPERSEDED | RULED | MANUAL | LATE
+  ruling        String? // ACCEPT | REDUCE | REJECT
+  allowedAtomic String?
+  reasons       Json?
+  citedTxIds    Json?
+  relatedness   Int?
+  docketSeq     Int?
+  model         String?
+  reasoning     String? @db.Text // truncated model reasoning
+  attempts      Int      @default(0)
+  createdAt     DateTime @default(now())
+
+  case Case @relation(fields: [caseId], references: [id])
+
+  @@index([caseId])
+}
+
+model Payout {
+  id         String  @id @default(cuid())
+  caseId     String
+  account    String
+  role       String // FEE | CUSTOMER | SUPPLIER | SUBORDINATED | OWNER
+  usdcAtomic String
+  tinybar    String
+  batchTxId  String?
+  innerTxId  String?
+  status     String? // SUCCESS | failure code
+
+  case Case @relation(fields: [caseId], references: [id])
+
+  @@index([caseId])
+}
+
+// Every docket message, mirrored from the DOCKETS topic.
+model DocketEvent {
+  id        String   @id @default(cuid())
+  caseId    String
+  type      String // OPEN | TURNOVER | CLAIM | RULING | DECISION | AUCTION | CONSENT_REQUEST | CLOSE | NOTE
+  payload   Json
+  hcsSeq    Int?
+  txId      String?
+  createdAt DateTime @default(now())
+
+  case Case @relation(fields: [caseId], references: [id])
+
+  @@index([caseId, createdAt])
+  @@index([caseId, type, createdAt])
+}
+
+// Mirror read position per HCS topic, so spam cannot rewind a scan.
+model ScanCursor {
+  topicId    String    @id
+  lastTs     String // consensus timestamp everything up to which has been read
+  caughtUpAt DateTime? // last time a scan reached the mirror head
+  updatedAt  DateTime  @updatedAt
+}
+
+// Resumable fold of an agent's ledger topic: read position plus fold state, so long ledgers are never truncated.
+model LedgerFoldCursor {
+  topicId   String
+  agent     String
+  version   Int // fold code version; a mismatch refolds from genesis
+  lastTs    String // consensus timestamp everything up to which is folded
+  state     Json // encodeFold snapshot plus chunks of incomplete groups
+  updatedAt DateTime @updatedAt
+
+  @@id([topicId, agent])
+}
+
+// CONSENT topic messages with a known shape; the payer is checked by each reader.
+model ConsentMessage {
+  id        String   @id @default(cuid())
+  topicId   String
+  seq       Int
+  ts        String
+  payer     String
+  txId      String?
+  kind      String // PETITION | CLOSE | ENROLL
+  agent     String?
+  agentId   String?
+  caseId    String?
+  body      Json
+  createdAt DateTime @default(now())
+
+  @@unique([topicId, seq])
+  @@index([kind, agent])
+  @@index([kind, caseId])
+}
+
+// Fiduciary's own books (Most Profitable Agent), mirrored to the LEDGER topic.
+model LedgerEntry {
+  id           String   @id @default(cuid())
+  type         String // REVENUE | COST | EQUITY_IN
+  category     String // AUDIT | PREMORTEM | ENROLLMENT | CLAIM | TRUSTEE_FEE | TEST_BUY | INFERENCE | NETWORK_FEE | FLOAT | OWNER_FUNDING
+  amountAtomic String
+  asset        String // USDC | HBAR
+  usdMicro     String // value at booking time
+  counterparty String?
+  txId         String?  @unique
+  note         String?
+  hcsSeq       Int?
+  createdAt    DateTime @default(now())
+
+  @@index([type, createdAt])
+  // Partial: the books worker's publish-retry scan only ever reads unpublished rows.
+  @@index([createdAt], where: { hcsSeq: null })
+}
+
+model CcaSnapshot {
+  id               String   @id @default(cuid())
+  caseId           String
+  auction          String
+  block            BigInt
+  clearingPriceQ96 String
+  priceMicroUsdc   String
+  raisedMicroUsdc  String
+  totalCleared     String
+  createdAt        DateTime @default(now())
+
+  @@index([auction, block])
+}
+
+model ErrorLog {
+  id         String   @id @default(cuid())
+  errorCode  String
+  message    String
+  statusCode Int
+  context    String?  @db.Text
+  method     String?
+  path       String?
+  userAgent  String?  @db.Text
+  ip         String?
+  createdAt  DateTime @default(now())
+
+  @@index([errorCode])
+  @@index([createdAt])
+}
