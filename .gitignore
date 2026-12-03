@@ -1,0 +1,47 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# notes, plans and tooling (not part of the product)
+/0*.md
+/1*.md
+/research/
+/fiduciary/
+/runway/
+/remotion/
+/docs/*
+!/docs/DEMO.md
+demo-agent/instances/
+demo-agent/out/
+/GIT_PLAN.md
+**/CLAUDE.md
+**/.claude/
+/.playwright-mcp/
+web/FRONTEND_STRUCTURE_GUIDE.md
+web/.cta.json
+web/.mcp.json
+web/screenshots/
+
+# deps and builds
+node_modules/
+dist/
+.output/
+.vinxi/
+.nitro/
+.tanstack/
+**/prisma/generated/
+
+# foundry
+contracts/out/
+contracts/cache/
+contracts/dependencies/
+contracts/broadcast/*/31337/
+contracts/broadcast/**/dry-run/
+
+# os and editors
+.DS_Store
+*.log
+.idea/
+.vscode/
+memory/
