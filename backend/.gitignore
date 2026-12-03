@@ -1,0 +1,19 @@
+node_modules
+# Keep environment variables out of version control
+.env
+.env.production
+
+# Prisma generated client
+prisma/generated
+scripts/out/*
+# Public Sepolia deployment record; cca.fork.test.ts imports it, so tsc needs it in CI.
+!scripts/out/min-bid-hook.json
+!scripts/out/cca-hedera-usdc-setup.json
+# Live run records cited in the root README (public ids and tx hashes only)
+!scripts/out/batch-revert-smoke.json
+!scripts/out/cca-hedera-deploy.json
+!scripts/out/cca-hedera-usdc-proof.json
+!scripts/out/sepolia-cca-run.json
+.env.render
+!scripts/out/cca-hedera-run.json
+!scripts/out/cca-hedera-usdc-auction.json
