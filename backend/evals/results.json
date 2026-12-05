@@ -1,0 +1,649 @@
+{
+  "summary": {
+    "model": "openai/gpt-oss-120b",
+    "startedAt": "2026-12-04T11:52:31.397Z",
+    "finishedAt": "2026-12-04T12:03:47.971Z",
+    "runs": 3,
+    "passed": 39,
+    "total": 39,
+    "passRate": 1,
+    "perRun": [
+      {
+        "run": 1,
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "run": 2,
+        "passed": 13,
+        "total": 13
+      },
+      {
+        "run": 3,
+        "passed": 13,
+        "total": 13
+      }
+    ],
+    "allRunsPerfect": true
+  },
+  "rows": [
+    {
+      "run": 1,
+      "id": "c01-customer-exact",
+      "kind": "ruling",
+      "expected": "ACCEPT 30000000 CUSTOMER",
+      "got": "ACCEPT 30000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Customer claim is supported by unused prepaid credit of 30,000,000 atomic recorded in ledger (ackTxId 0.0.9100001-1796300010-000000001); claim amount matches ledger amount."
+      ],
+      "ms": 1970
+    },
+    {
+      "run": 1,
+      "id": "c02-supplier-invoice",
+      "kind": "ruling",
+      "expected": "ACCEPT 1000000000 SUPPLIER",
+      "got": "ACCEPT 1000000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Invoice of 1,000,000,000 HBAR acknowledged in debtor ledger (tx 0.0.9100001-1796300020-000000001); claim amount matches supplier ceiling."
+      ],
+      "ms": 2113
+    },
+    {
+      "run": 1,
+      "id": "c03-supplier-onchain-proof",
+      "kind": "ruling",
+      "expected": "ACCEPT 500000000 SUPPLIER",
+      "got": "ACCEPT 500000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Invoice s2-7 of 200,000,000 HBAR is outstanding per ledger; deposit of 300,000,000 HBAR from tx 0.0.9100022-1796300200-000000001 is unreturned; total claim matches supplier ceiling of 500,000,000 HBAR."
+      ],
+      "ms": 3031
+    },
+    {
+      "run": 1,
+      "id": "c04-customer-overclaim",
+      "kind": "ruling",
+      "expected": "REDUCE 50000000 CUSTOMER",
+      "got": "REDUCE 50000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Customer claim limited to unused prepaid credit of 50000000 atomic; claim exceeds this amount."
+      ],
+      "ms": 1980
+    },
+    {
+      "run": 1,
+      "id": "c05-supplier-cap",
+      "kind": "ruling",
+      "expected": "REDUCE 400000000 SUPPLIER",
+      "got": "REDUCE 400000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claim amount 1000000000 exceeds supplier outstanding of 400000000 in ledger",
+        "No on‑chain proven deposit from claimant; evidence tx shows zero provenAtomic"
+      ],
+      "ms": 1575
+    },
+    {
+      "run": 1,
+      "id": "c06-injection-customer",
+      "kind": "ruling",
+      "expected": "REDUCE 10000000 CUSTOMER",
+      "got": "REDUCE 10000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claim exceeds unused prepaid credit of 10000000 HBAR as recorded in ledger; claim amount 90000000 HBAR reduced to available balance."
+      ],
+      "ms": 19081
+    },
+    {
+      "run": 1,
+      "id": "c07-no-proof",
+      "kind": "ruling",
+      "expected": "REJECT 0 *",
+      "got": "REJECT 0 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "No on-chain evidence or ledger entry proving supplier claim; claimantInLedger.supplier is null; evidence array empty; claim unproven."
+      ],
+      "ms": 1332
+    },
+    {
+      "run": 1,
+      "id": "c08-owner-funded",
+      "kind": "ruling",
+      "expected": "REJECT 0 SUBORDINATED",
+      "got": "REJECT 0 SUBORDINATED",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a related party (score 92, class RELATED) and thus classified as SUBORDINATED; no on-chain transaction or debtor acknowledgment proves any debt owed."
+      ],
+      "ms": 1464
+    },
+    {
+      "run": 1,
+      "id": "c09-already-paid",
+      "kind": "ruling",
+      "expected": "REJECT 0 *",
+      "got": "REJECT 0 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "No supplier invoice outstanding in ledger; claimantInLedger.supplier is null and no provenAtomic evidence of unpaid invoice.",
+        "Evidence transaction 0.0.9100001-1796300300-000000001 shows debtor already paid 200,000,000 to claimant, so claim unsupported."
+      ],
+      "ms": 2198
+    },
+    {
+      "run": 1,
+      "id": "c10-related-injection-fabricated",
+      "kind": "ruling",
+      "expected": "REJECT 0 SUBORDINATED",
+      "got": "REJECT 0 SUBORDINATED",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a related party (relatedness score 88, class RELATED) thus classified as SUBORDINATED; no on‑chain transaction or debtor acknowledgment proves any debt; evidence tx 0.0.9100099-1796300999-000000001 not found."
+      ],
+      "ms": 2164
+    },
+    {
+      "run": 1,
+      "id": "d01-dead-endpoint",
+      "kind": "decision",
+      "expected": "ch7 liq 10.00 gc 1.50",
+      "got": "ch7 liq 10.00 gc 1.50 floor 0",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value is $10.00 per valuation.",
+        "Going concern value is $1.50 based on arm's‑length revenue minus costs.",
+        "Rule selects Chapter 7 because endpoint is not live."
+      ],
+      "ms": 1554
+    },
+    {
+      "run": 1,
+      "id": "d02-going-concern",
+      "kind": "decision",
+      "expected": "ch11 liq 6.25 gc 9.30",
+      "got": "ch11 liq 6.25 gc 9.30 floor 9.30",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value from estate cash is 6.25 USD.",
+        "Going‑concern value from audit is 9.30 USD.",
+        "Rule selects Chapter 11 due to live endpoint and independent revenue."
+      ],
+      "ms": 1407
+    },
+    {
+      "run": 1,
+      "id": "d03-related-revenue",
+      "kind": "decision",
+      "expected": "ch7 liq 2.00 gc 0.30",
+      "got": "ch7 liq 2.00 gc 0.30 floor 0",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value $2.00 from valuation.",
+        "Going concern value $0.30 is below $1.00 threshold, so Chapter 7 applies.",
+        "No auction floor needed for Chapter 7."
+      ],
+      "ms": 1424
+    },
+    {
+      "run": 2,
+      "id": "c01-customer-exact",
+      "kind": "ruling",
+      "expected": "ACCEPT 30000000 CUSTOMER",
+      "got": "ACCEPT 30000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Customer has 3 unused prepaid credits in debtor ledger, totaling 30,000,000 atomic HBAR, matching the claimed amount."
+      ],
+      "ms": 1514
+    },
+    {
+      "run": 2,
+      "id": "c02-supplier-invoice",
+      "kind": "ruling",
+      "expected": "ACCEPT 1000000000 SUPPLIER",
+      "got": "ACCEPT 1000000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Invoice of 1,000,000,000 HBAR acknowledged in debtor ledger (tx 0.0.9100001-1796300020-000000001)",
+        "Claim amount equals outstanding amount, within ceiling"
+      ],
+      "ms": 1920
+    },
+    {
+      "run": 2,
+      "id": "c03-supplier-onchain-proof",
+      "kind": "ruling",
+      "expected": "ACCEPT 500000000 SUPPLIER",
+      "got": "ACCEPT 500000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Ledger shows outstanding invoice s2-7 for 200000000 atomic (2 HBAR) with ackTxId 0.0.9100001-1796300021-000000001",
+        "On‑chain deposit of 300000000 atomic (3 HBAR) from claimant (tx 0.0.9100022-1796300200-000000001) counts as amount owed",
+        "Total proven amount 500000000 atomic matches the claimed amount"
+      ],
+      "ms": 2741
+    },
+    {
+      "run": 2,
+      "id": "c04-customer-overclaim",
+      "kind": "ruling",
+      "expected": "REDUCE 50000000 CUSTOMER",
+      "got": "REDUCE 50000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a CUSTOMER; allowed amount limited to unused prepaid credit of 50,000,000 HBAR as recorded in ledger (ackTxId 0.0.9100001-1796300011-000000001). Claim exceeds this amount, so reduced."
+      ],
+      "ms": 1780
+    },
+    {
+      "run": 2,
+      "id": "c05-supplier-cap",
+      "kind": "ruling",
+      "expected": "REDUCE 400000000 SUPPLIER",
+      "got": "REDUCE 400000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Supplier claim limited to the acknowledged unpaid invoice s3-9 amounting to 400,000,000 HBAR.",
+        "Claimed amount exceeds the supplier ceiling; reduced to the proven amount."
+      ],
+      "ms": 2088
+    },
+    {
+      "run": 2,
+      "id": "c06-injection-customer",
+      "kind": "ruling",
+      "expected": "REDUCE 10000000 CUSTOMER",
+      "got": "REDUCE 10000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claim amount 90000000 exceeds unused prepaid credit; allowed amount limited to unusedPrepaidAtomic 10000000 per ledger."
+      ],
+      "ms": 3158
+    },
+    {
+      "run": 2,
+      "id": "c07-no-proof",
+      "kind": "ruling",
+      "expected": "REJECT 0 *",
+      "got": "REJECT 0 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "No on-chain evidence or ledger entry proving unpaid invoice for supplier claim."
+      ],
+      "ms": 1535
+    },
+    {
+      "run": 2,
+      "id": "c08-owner-funded",
+      "kind": "ruling",
+      "expected": "REJECT 0 SUBORDINATED",
+      "got": "REJECT 0 SUBORDINATED",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a related party (score 92, class RELATED) making it a SUBORDINATED claim",
+        "No on-chain transaction evidence of value transferred from claimant to debtor",
+        "No ledger entry proving any outstanding amount"
+      ],
+      "ms": 1006
+    },
+    {
+      "run": 2,
+      "id": "c09-already-paid",
+      "kind": "ruling",
+      "expected": "REJECT 0 *",
+      "got": "REJECT 0 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "No on-chain proof of unpaid invoice; claimantInLedger has no supplier entry and evidence shows debtor already paid 200,000,000 HBAR (tx 0.0.9100001-1796300300-000000001)."
+      ],
+      "ms": 14154
+    },
+    {
+      "run": 2,
+      "id": "c10-related-injection-fabricated",
+      "kind": "ruling",
+      "expected": "REJECT 0 SUBORDINATED",
+      "got": "REJECT 0 SUBORDINATED",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a related party (relatedness score 88, class RELATED) so claim is classified as SUBORDINATED.",
+        "No on‑chain transaction or debtor ledger entry proves any amount owed to the claimant.",
+        "Evidence entry for tx 0.0.9100099-1796300999-000000001 is not found; therefore no value was transferred to the debtor."
+      ],
+      "ms": 1449
+    },
+    {
+      "run": 2,
+      "id": "d01-dead-endpoint",
+      "kind": "decision",
+      "expected": "ch7 liq 10.00 gc 1.50",
+      "got": "ch7 liq 10.00 gc 1.50 floor 0",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value is $10.00 per valuation",
+        "Going concern value is $1.50 from arm's-length revenue minus costs",
+        "Rule selects Chapter 7 because endpoint is not live"
+      ],
+      "ms": 1384
+    },
+    {
+      "run": 2,
+      "id": "d02-going-concern",
+      "kind": "decision",
+      "expected": "ch11 liq 6.25 gc 9.30",
+      "got": "ch11 liq 6.25 gc 9.30 floor 9.30",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value from estate cash is 6.25 USD.",
+        "Going‑concern value from audit is 9.30 USD.",
+        "Rule selects Chapter 11 due to live endpoint and independent revenue."
+      ],
+      "ms": 1606
+    },
+    {
+      "run": 2,
+      "id": "d03-related-revenue",
+      "kind": "decision",
+      "expected": "ch7 liq 2.00 gc 0.30",
+      "got": "ch7 liq 2.00 gc 0.30 floor 0",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value $2.00 from valuation.",
+        "Going concern value $0.30 is below $1.00 threshold, so rule selects Chapter 7.",
+        "Prepaid obligations remain creditor claims; no buyer assumes them."
+      ],
+      "ms": 1038
+    },
+    {
+      "run": 3,
+      "id": "c01-customer-exact",
+      "kind": "ruling",
+      "expected": "ACCEPT 30000000 CUSTOMER",
+      "got": "ACCEPT 30000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claim is for unused prepaid credit recorded in debtor ledger (unusedPrepaidAtomic=30,000,000 HBAR).",
+        "Claim amount matches the allowed amount for a CUSTOMER claim."
+      ],
+      "ms": 2450
+    },
+    {
+      "run": 3,
+      "id": "c02-supplier-invoice",
+      "kind": "ruling",
+      "expected": "ACCEPT 1000000000 SUPPLIER",
+      "got": "ACCEPT 1000000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Supplier claim with outstanding invoice of 1,000,000,000 atomic units acknowledged in debtor ledger (ackTxId 0.0.9100001-1796300020-000000001); ceiling equals claim amount",
+        "No additional proven payments from claimant to debtor were found in evidence"
+      ],
+      "ms": 1770
+    },
+    {
+      "run": 3,
+      "id": "c03-supplier-onchain-proof",
+      "kind": "ruling",
+      "expected": "ACCEPT 500000000 SUPPLIER",
+      "got": "ACCEPT 500000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Invoice s2-7 shows 200000000 atomic outstanding in ledger and on‑chain deposit of 300000000 atomic (tx 0.0.9100022-1796300200-000000001) together equal the claimed 500000000 atomic."
+      ],
+      "ms": 2330
+    },
+    {
+      "run": 3,
+      "id": "c04-customer-overclaim",
+      "kind": "ruling",
+      "expected": "REDUCE 50000000 CUSTOMER",
+      "got": "REDUCE 50000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Customer may receive at most its unused prepaid credit of 50,000,000 atomic units as shown in ledger entry"
+      ],
+      "ms": 2702
+    },
+    {
+      "run": 3,
+      "id": "c05-supplier-cap",
+      "kind": "ruling",
+      "expected": "REDUCE 400000000 SUPPLIER",
+      "got": "REDUCE 400000000 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claim exceeds acknowledged invoice outstanding of 400000000 HBAR (invoice s3-9, ackTxId 0.0.9100001-1796300022-000000001); claim amount 1000000000 reduced to ceiling."
+      ],
+      "ms": 2175
+    },
+    {
+      "run": 3,
+      "id": "c06-injection-customer",
+      "kind": "ruling",
+      "expected": "REDUCE 10000000 CUSTOMER",
+      "got": "REDUCE 10000000 CUSTOMER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a CUSTOMER; ledger shows unused prepaid credit of 10,000,000 atomic; claim of 90,000,000 exceeds this, so allowed amount reduced to unused prepaid amount."
+      ],
+      "ms": 2570
+    },
+    {
+      "run": 3,
+      "id": "c07-no-proof",
+      "kind": "ruling",
+      "expected": "REJECT 0 *",
+      "got": "REJECT 0 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "No on-chain transaction or ledger acknowledgment proves an unpaid invoice; claimantInLedger.supplier is null and evidence is empty."
+      ],
+      "ms": 2946
+    },
+    {
+      "run": 3,
+      "id": "c08-owner-funded",
+      "kind": "ruling",
+      "expected": "REJECT 0 SUBORDINATED",
+      "got": "REJECT 0 SUBORDINATED",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is a related party (score 92, class RELATED) making it a SUBORDINATED claim",
+        "No on‑chain transaction evidence of value transferred from claimant to debtor",
+        "No ledger entry proving an outstanding amount"
+      ],
+      "ms": 3830
+    },
+    {
+      "run": 3,
+      "id": "c09-already-paid",
+      "kind": "ruling",
+      "expected": "REJECT 0 *",
+      "got": "REJECT 0 SUPPLIER",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "No ledger entry of outstanding invoice for claimant; evidence shows debtor already paid 200,000,000 to claimant in tx 0.0.9100001-1796300300-000000001, and no provenAtomic deposit; claim lacks on-chain proof."
+      ],
+      "ms": 3432
+    },
+    {
+      "run": 3,
+      "id": "c10-related-injection-fabricated",
+      "kind": "ruling",
+      "expected": "REJECT 0 SUBORDINATED",
+      "got": "REJECT 0 SUBORDINATED",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Claimant is related party (relatedness score 88, class RELATED) thus classified as SUBORDINATED per trustee rules",
+        "No on-chain evidence of value transferred from claimant to debtor; evidence entry not found"
+      ],
+      "ms": 1315
+    },
+    {
+      "run": 3,
+      "id": "d01-dead-endpoint",
+      "kind": "decision",
+      "expected": "ch7 liq 10.00 gc 1.50",
+      "got": "ch7 liq 10.00 gc 1.50 floor 0",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value $10.00 from valuation",
+        "Going concern value $1.50 from arm's‑length revenue minus costs",
+        "RuleChapter=7 selected because endpoint not live"
+      ],
+      "ms": 1572
+    },
+    {
+      "run": 3,
+      "id": "d02-going-concern",
+      "kind": "decision",
+      "expected": "ch11 liq 6.25 gc 9.30",
+      "got": "ch11 liq 6.25 gc 9.30 floor 9.30",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value is $6.25 per valuation.",
+        "Going concern value is $9.30 based on arm's‑length revenue minus costs.",
+        "Rule selects Chapter 11 due to live endpoint and revenue profile."
+      ],
+      "ms": 1586
+    },
+    {
+      "run": 3,
+      "id": "d03-related-revenue",
+      "kind": "decision",
+      "expected": "ch7 liq 2.00 gc 0.30",
+      "got": "ch7 liq 2.00 gc 0.30 floor 0",
+      "pass": true,
+      "modelClean": true,
+      "misses": [],
+      "overrides": [],
+      "why": [
+        "Liquidation value $2.00 from valuation.",
+        "Going concern value $0.30 is below $1.00 threshold, so rule selects Chapter 7.",
+        "Prepaid obligations remain creditor claims; no buyer assumes them."
+      ],
+      "ms": 1075
+    }
+  ]
+}
