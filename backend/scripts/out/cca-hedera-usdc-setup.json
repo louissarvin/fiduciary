@@ -1,0 +1,109 @@
+{
+  "network": "hedera-testnet",
+  "payer": "0.0.10349667",
+  "deployer": {
+    "label": "auto-association deployer (HAPI ContractCreate)",
+    "hapiContractId": "0.0.11740323",
+    "address": "0x0000000000000000000000000000000000b324a3",
+    "hederaTxId": "0.0.10349667@1796448764.371748931",
+    "hashscan": "https://hashscan.io/testnet/transaction/1796448769.679006678",
+    "chargedHbar": 22.87393874,
+    "runtimeIdenticalToArachnid": true,
+    "contractId": "0.0.11740323",
+    "evmAddress": "0x0000000000000000000000000000000000b324a3",
+    "adminKey": {
+      "_type": "ProtobufEncoded",
+      "key": "0a0518a3c9cc05"
+    },
+    "autoRenewAccount": null,
+    "maxAutomaticTokenAssociations": -1
+  },
+  "deployerTrusteeHbarSpent": 22.876213180000036,
+  "probe": {
+    "label": "auto-association probe (CREATE2 via deployer)",
+    "tx": "0x0eb258ec41aad230fe881672cb4b33d6cb6c44f556fe096e2a7f28d3a5bfdb83",
+    "hederaTxId": "0.0.7314364-1796448774-981266787",
+    "hashscan": "https://hashscan.io/testnet/transaction/1796448779.902968931",
+    "gasUsed": "135784",
+    "hbar": 0.26206312,
+    "probe": {
+      "address": "0xb739f2D9Fa524ef610ea63c0C372C9C5F00a2fD8",
+      "contractId": "0.0.11740327",
+      "evmAddress": "0xb739f2d9fa524ef610ea63c0c372c9c5f00a2fd8",
+      "adminKey": {
+        "_type": "ProtobufEncoded",
+        "key": "0a0518a7c9cc05"
+      },
+      "autoRenewAccount": null,
+      "maxAutomaticTokenAssociations": -1
+    },
+    "child": {
+      "address": "0x6C54c72f5B1C134dba5353e053f8d3FF38FeeB39",
+      "contractId": "0.0.11740328",
+      "evmAddress": "0x6c54c72f5b1c134dba5353e053f8d3ff38feeb39",
+      "adminKey": {
+        "_type": "ProtobufEncoded",
+        "key": "0a0518a8c9cc05"
+      },
+      "autoRenewAccount": null,
+      "maxAutomaticTokenAssociations": -1
+    },
+    "usdcSimulation": {
+      "child": {
+        "to": "0x6C54c72f5B1C134dba5353e053f8d3FF38FeeB39",
+        "ok": true,
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "controlCanonicalAuction": {
+        "to": "0xC1D45F9b6340CdAf84BC7518D3905a218f7e27C7",
+        "ok": false,
+        "error": "Execution reverted with reason: [Request ID: c6fcc77c-e14d-48a3-9b39-c63e89d1da44] CONTRACT_REVERT_EXECUTED, TOKEN_NOT_ASSOCIATED_TO_ACCOUNT."
+      }
+    }
+  },
+  "probeTrusteeHbarSpent": 0.26206311999987975,
+  "factory": {
+    "label": "USDC CCA factory (canonical bytecode, CREATE2 via deployer)",
+    "tx": "0x35d4812863ee5e79604e16ef5b3d63d7eb594bf9e41959b022ad8e212baa5936",
+    "hederaTxId": "0.0.7314364-1796449317-063766768",
+    "hashscan": "https://hashscan.io/testnet/transaction/1796449324.030668781",
+    "gasUsed": "5250527",
+    "hbar": 10.133517110000001,
+    "address": "0x380bc54F14dFa24B077a477b54cDA044936566e7",
+    "sepoliaSourceTx": "0x695f371d09d2dc98e4ee351402f6df0be5919ed4df4d6eef084a798d4f3d3581",
+    "salt": "0x0f84ad422f72ecae6c249cacbf685a23f203447ecbaf32e8b94ca0a40ea09828",
+    "runtimeIdenticalToCanonical": true,
+    "contractId": "0.0.11740418",
+    "evmAddress": "0x380bc54f14dfa24b077a477b54cda044936566e7",
+    "adminKey": {
+      "_type": "ProtobufEncoded",
+      "key": "0a051882cacc05"
+    },
+    "autoRenewAccount": null,
+    "maxAutomaticTokenAssociations": -1,
+    "usdcSimulation": {
+      "factory": {
+        "to": "0x380bc54F14dFa24B077a477b54cDA044936566e7",
+        "ok": true,
+        "result": "0x0000000000000000000000000000000000000000000000000000000000000001"
+      },
+      "controlCanonicalFactory": {
+        "to": "0x000000001F26a0044BaA66024e7b6599c61963F8",
+        "ok": false,
+        "error": "Execution reverted with reason: [Request ID: 97e98a60-4698-4c9f-9ee8-8e1b31094cf9] CONTRACT_REVERT_EXECUTED, TOKEN_NOT_ASSOCIATED_TO_ACCOUNT."
+      }
+    }
+  },
+  "factoryTrusteeHbarSpent": 10.133517109999957,
+  "verify": {
+    "at": "2026-12-05T05:42:37.591Z",
+    "factory": "0x380bc54F14dFa24B077a477b54cDA044936566e7",
+    "currency": "0x0000000000000000000000000000000000068cda",
+    "kind": "USD_STABLE",
+    "decimals": 6,
+    "validationHook": "0x623Dbb789A2168B395b728E61d0e935D4e0DB735",
+    "hookMinAtomic": "1000000",
+    "htsReady": true,
+    "hookOk": true
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "deployer": "0xDBA5784E44747be4Fa87605526733861711160CD",
+  "ranAt": "2026-12-04T12:23:56.931Z",
+  "ContinuousClearingAuctionFactory": {
+    "address": "0x000000001F26a0044BaA66024e7b6599c61963F8",
+    "sepoliaSourceTx": "0x695f371d09d2dc98e4ee351402f6df0be5919ed4df4d6eef084a798d4f3d3581",
+    "salt": "0x0f84ad422f72ecae6c249cacbf685a23f203447ecbaf32e8b94ca0a40ea09828",
+    "initcodeBytes": 24388,
+    "runtimeBytes": 24214,
+    "runtimeIdenticalToSepolia": true,
+    "tx": "0xc4fd863b387de2686a3ed1cef7b62f03179e24446d730b35a639fca0eeb3cefb",
+    "hederaTxId": "0.0.7314364-1796387038-544534345",
+    "hashscan": "https://hashscan.io/testnet/transaction/1796387041.936456669",
+    "contract": "https://hashscan.io/testnet/contract/0x000000001F26a0044BaA66024e7b6599c61963F8"
+  },
+  "CCALens": {
+    "address": "0xc3C65F5453A3674aDb693cbdA3C842545cD30f53",
+    "sepoliaSourceTx": "0xbfaec2db304b75eb9c1ef6ca3bec856813f4c7b3af72029d9d29792b38ddf6cf",
+    "salt": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "initcodeBytes": 3771,
+    "runtimeBytes": 3743,
+    "runtimeIdenticalToSepolia": true,
+    "tx": "0xf4c5eb62bf0bd1af76985becff4a9f5f1b56c20f22f0bddc107ee61ac4ac3bd7",
+    "hederaTxId": "0.0.7314364-1796387044-362563018",
+    "hashscan": "https://hashscan.io/testnet/transaction/1796387049.522181418",
+    "contract": "https://hashscan.io/testnet/contract/0xc3C65F5453A3674aDb693cbdA3C842545cD30f53"
+  }
+}

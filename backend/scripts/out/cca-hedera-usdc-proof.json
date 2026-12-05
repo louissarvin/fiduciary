@@ -1,0 +1,357 @@
+{
+  "network": "hedera-testnet",
+  "ranAt": "2026-12-05T07:20:15.956Z",
+  "caseId": "usdcbidmxa31w0k",
+  "accounts": {
+    "trustee": {
+      "id": "0.0.10349667",
+      "role": "TRUSTEE, Fiduciary settlement operator (creates, settles, receives proceeds)"
+    },
+    "owner": {
+      "id": "0.0.10349727",
+      "role": "HAIKU_OWNER, demo agent owner (bidder)"
+    },
+    "auditor": {
+      "id": "0.0.10349659",
+      "role": "AUDITOR, Fiduciary's own account (bidder)"
+    }
+  },
+  "before": {
+    "trustee": {
+      "usdc": "0",
+      "associated": false,
+      "hbarTinybar": 88197934886
+    },
+    "owner": {
+      "usdc": "20000000",
+      "associated": true,
+      "hbarTinybar": 186901077891
+    },
+    "auditor": {
+      "usdc": "20000000",
+      "associated": true,
+      "hbarTinybar": 118921652283
+    }
+  },
+  "currency": {
+    "address": "0x0000000000000000000000000000000000068cda",
+    "kind": "USD_STABLE",
+    "decimals": 6,
+    "symbol": "USDC"
+  },
+  "factory": "0x380bc54F14dFa24B077a477b54cDA044936566e7",
+  "shares": "0x747ba4e348b6f8d7bfb6e6e304205ad5a299b93f",
+  "auction": {
+    "address": "0x886572194Fe0587fD520F6027b2F57Ad7B80c0fe",
+    "contractId": "0.0.11741604",
+    "evmAddress": "0x886572194fe0587fd520f6027b2f57ad7b80c0fe",
+    "adminKey": {
+      "_type": "ProtobufEncoded",
+      "key": "0a0518a4d3cc05"
+    },
+    "autoRenewAccount": null,
+    "maxAutomaticTokenAssociations": -1
+  },
+  "startBlock": "43953277",
+  "endBlock": "43953397",
+  "floorUsdPerShare": "0.500000",
+  "requiredRaiseUsd": "4.999999",
+  "validationHook": "0x623Dbb789A2168B395b728E61d0e935D4e0DB735",
+  "docketCreated": {
+    "chain": "hedera",
+    "currency": "0x0000000000000000000000000000000000068cda",
+    "currencySymbol": "USDC",
+    "currencyDecimals": 6,
+    "explorer": "https://hashscan.io/testnet/contract/0x886572194Fe0587fD520F6027b2F57Ad7B80c0fe"
+  },
+  "bids": [
+    {
+      "who": "owner",
+      "account": "0.0.10349727",
+      "bidId": "0",
+      "amountUsdc": "6.000000",
+      "maxUsdcPerShare": "1.000000",
+      "bidTx": "0x491b01f0633eaf96cb4a25babc967516379b942ba7ec1f3d6b4a45c5d8e202fc"
+    },
+    {
+      "who": "auditor",
+      "account": "0.0.10349659",
+      "bidId": "1",
+      "amountUsdc": "2.000000",
+      "maxUsdcPerShare": "0.700000",
+      "bidTx": "0x12ac81e3ab0baf6055b939ad30bf8405de92e316100e8c91b10d8f0cd150a453"
+    }
+  ],
+  "dust": {
+    "amountUsdc": "0.500000",
+    "placeBidGuard": "bid 500000 below the auction minimum 1000000 micro-USDC",
+    "simulatedRevert": "ValidationHookCallFailed",
+    "tx": "0x5ce5064540238c244d66bc8679631759ed86065b313eacf4dcb6aca9b4785342"
+  },
+  "live": {
+    "bids": "2",
+    "priceUsdPerShare": "0.700000",
+    "raisedUsd": "1.592585"
+  },
+  "settled": {
+    "graduated": true,
+    "winner": "0x195bB591B771d4BfBeB3167D2E358B5A5EF039bF",
+    "winnerAccount": "owner",
+    "winnerTokens": "8703703115814914019",
+    "noWinnerReason": null,
+    "finalPriceUsdPerShare": "0.700000",
+    "fills": [
+      {
+        "id": "0",
+        "owner": "0x195bB591B771d4BfBeB3167D2E358B5A5EF039bF",
+        "tokensFilled": "8703703115814914019"
+      },
+      {
+        "id": "1",
+        "owner": "0x718249524E4FCb5092675d3D0D1AF797F164aC36",
+        "tokensFilled": "1296296884185085980"
+      }
+    ],
+    "proceedsAtomic": "6907407",
+    "proceedsUsd": "6.907407",
+    "ledgerNote": "estate credit for 6907407 micro-USD of USDC CCA proceeds held by TRUSTEE on Hedera (sweep 0xbb4be9b311e3f8c1dbec9867a2907971bbf19a133fbbe4aff7c0e0711d4d5c79)",
+    "docketSettled": {
+      "chain": "hedera",
+      "currency": "0x0000000000000000000000000000000000068cda",
+      "currencySymbol": "USDC",
+      "currencyDecimals": 6
+    },
+    "sharesHeld": {
+      "owner": "8703703115814914019",
+      "auditor": "1296296884185085980",
+      "trustee": "0"
+    }
+  },
+  "after": {
+    "trustee": {
+      "usdc": "6907407",
+      "associated": true,
+      "hbarTinybar": 87036677414
+    },
+    "owner": {
+      "usdc": "14000000",
+      "associated": true,
+      "hbarTinybar": 186350438787
+    },
+    "auditor": {
+      "usdc": "19092592",
+      "associated": true,
+      "hbarTinybar": 118701830139
+    }
+  },
+  "txs": [
+    {
+      "label": "deploy SuccessorShares",
+      "from": "trustee",
+      "hash": "0x96aac7a77fd7a9501d6cb7f39c56ed2da33099a2db67f0e1bd164923b6cbda5a",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455221-144079007",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455227.819836879"
+    },
+    {
+      "label": "factory.create (USDC CCA)",
+      "from": "trustee",
+      "hash": "0xc9ae7ba4c6123d4f2c84bcb3fa5a4635b22ddc4decb37877a0dfcb81915ae725",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455228-518979718",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455235.866596104"
+    },
+    {
+      "label": "fund auction",
+      "from": "trustee",
+      "hash": "0xf71c4e0964c10dfbc012fce592b65135472125370e8ce6fcfa8c04fb3d7ac85e",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455237-336365217",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455244.499863914"
+    },
+    {
+      "label": "onTokensReceived",
+      "from": "trustee",
+      "hash": "0x5590682b1c99c1d19a19862cd0aa748f47f2701a8f97ef1487806d5423a209ef",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455244-444875697",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455250.746650770"
+    },
+    {
+      "label": "bid owner (approve/permit2/submitBid)",
+      "from": "owner",
+      "hash": "0xfb325d118bcdb376251ae515c89198035c62dff6895e6698c8a125f1cafdda5f",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455295-324204934",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455300.366942561"
+    },
+    {
+      "label": "bid owner (approve/permit2/submitBid)",
+      "from": "owner",
+      "hash": "0x7c116f49fb4bb20029a6111902f55e0bd45878671b6c8899fcc63334b4c8d6cc",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455302-257186716",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455306.374245104"
+    },
+    {
+      "label": "bid owner (approve/permit2/submitBid)",
+      "from": "owner",
+      "hash": "0x491b01f0633eaf96cb4a25babc967516379b942ba7ec1f3d6b4a45c5d8e202fc",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455305-976825114",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455312.134076104",
+      "usdcTransfers": [
+        {
+          "account": "0.0.10349727",
+          "amount": -6000000
+        },
+        {
+          "account": "0.0.11741604",
+          "amount": 6000000
+        }
+      ]
+    },
+    {
+      "label": "bid auditor (approve/permit2/submitBid)",
+      "from": "auditor",
+      "hash": "0xc155956cf696aeed827f36891e9c0d5bd978e48f8ff340d60ffd523b75b930e2",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455313-620257056",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455319.081567601"
+    },
+    {
+      "label": "bid auditor (approve/permit2/submitBid)",
+      "from": "auditor",
+      "hash": "0xe9fe4931fe74a113d606b3dc611153384b73d2efb5d60d4262ed6371de726641",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455320-934010789",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455325.754184104"
+    },
+    {
+      "label": "bid auditor (approve/permit2/submitBid)",
+      "from": "auditor",
+      "hash": "0x12ac81e3ab0baf6055b939ad30bf8405de92e316100e8c91b10d8f0cd150a453",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455327-759128669",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455332.902890132",
+      "usdcTransfers": [
+        {
+          "account": "0.0.10349659",
+          "amount": -2000000
+        },
+        {
+          "account": "0.0.11741604",
+          "amount": 2000000
+        }
+      ]
+    },
+    {
+      "label": "dust allowances (USDC approve, Permit2 approve)",
+      "from": "owner",
+      "hash": "0x99f3fa0cef8f06e6e6e266334203a08fa210395d328584f487cff21e0a9cb218",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455334-420216350",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455339.854049624"
+    },
+    {
+      "label": "dust allowances (USDC approve, Permit2 approve)",
+      "from": "owner",
+      "hash": "0x3aba9e80d6501f87f250a68ab23523db6e2255bd73f250828c447c43a19e0017",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455339-525081453",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455347.166994120"
+    },
+    {
+      "label": "dust submitBid 0.5 USDC (expected revert)",
+      "from": "owner",
+      "hash": "0x5ce5064540238c244d66bc8679631759ed86065b313eacf4dcb6aca9b4785342",
+      "status": "reverted",
+      "hederaTxId": "0.0.7314364-1796455349-147449391",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455352.574003574"
+    },
+    {
+      "label": "live checkpoint",
+      "from": "trustee",
+      "hash": "0x175a8212526c691821f256f9dd186556b15d83404a895c16ed4305df09d52302",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455355-315072364",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455358.882775339"
+    },
+    {
+      "label": "final checkpoint",
+      "from": "trustee",
+      "hash": "0xfe456e52ec00c8bbe72f01a49ca00d57a10a330d1605944b7dd9ff69cc317344",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455532-090352613",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455538.380853750"
+    },
+    {
+      "label": "sweepCurrency (USDC to TRUSTEE)",
+      "from": "trustee",
+      "hash": "0xbb4be9b311e3f8c1dbec9867a2907971bbf19a133fbbe4aff7c0e0711d4d5c79",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455538-818103946",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455544.943176267",
+      "usdcTransfers": [
+        {
+          "account": "0.0.10349667",
+          "amount": 6907407
+        },
+        {
+          "account": "0.0.11741604",
+          "amount": -6907407
+        }
+      ]
+    },
+    {
+      "label": "sweepUnsoldTokens",
+      "from": "trustee",
+      "hash": "0x17040520c00233fa438a759a956e35d958f21cd503949f110f93faac3e540cb1",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455544-903306166",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455550.588263422"
+    },
+    {
+      "label": "exit bid 0",
+      "from": "trustee",
+      "hash": "0x151b4667408a6c91dac6b3951480c8a5d08d0d61196567cafc84f5f35460891e",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455551-982719274",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455556.292265195"
+    },
+    {
+      "label": "exit bid 1",
+      "from": "trustee",
+      "hash": "0x8d0a5b9fc90eb0689a876d22a5ef040d9a848789df8cca77de26abedfc1604bc",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455556-566098928",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455564.692275162",
+      "usdcTransfers": [
+        {
+          "account": "0.0.10349659",
+          "amount": 1092592
+        },
+        {
+          "account": "0.0.11741604",
+          "amount": -1092592
+        }
+      ]
+    },
+    {
+      "label": "claimTokensBatch",
+      "from": "trustee",
+      "hash": "0x60bdf23f67665c550abf8b7c79ce1fc7db7dc6b97f5b7421acd5135f271ff987",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455565-589189761",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455569.925084516"
+    },
+    {
+      "label": "claimTokensBatch",
+      "from": "trustee",
+      "hash": "0x660cf8645375e1a8becb2494153f77351894ca9c135462c187019c2ec256f2ad",
+      "status": "success",
+      "hederaTxId": "0.0.7314364-1796455569-502053313",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796455574.080879467"
+    }
+  ]
+}

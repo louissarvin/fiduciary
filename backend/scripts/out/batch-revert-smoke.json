@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-04T11:47:18.569Z",
+  "estate": "0.0.11727994",
+  "createTx": "0.0.10349667@1796384821.961694637",
+  "outcome": {
+    "outerId": "0.0.10349667@1796384821.044145311",
+    "status": "INNER_TRANSACTION_FAILED",
+    "inners": [
+      {
+        "txId": "0.0.10349667@1796384822.290553372",
+        "status": "REVERTED_SUCCESS"
+      },
+      {
+        "txId": "0.0.10349667@1796384819.605252358",
+        "status": "INSUFFICIENT_ACCOUNT_BALANCE"
+      }
+    ]
+  },
+  "proof": {
+    "ok": true,
+    "outer": {
+      "txId": "0.0.10349667-1796384821-044145311",
+      "result": "INNER_TRANSACTION_FAILED"
+    },
+    "inners": [
+      {
+        "txId": "0.0.10349667-1796384822-290553372",
+        "result": "REVERTED_SUCCESS"
+      },
+      {
+        "txId": "0.0.10349667-1796384819-605252358",
+        "result": "INSUFFICIENT_ACCOUNT_BALANCE"
+      }
+    ],
+    "legs": []
+  },
+  "outerConsensusTs": "1796384827.378446104",
+  "estateBalanceAfter": "100000000",
+  "pass": true
+}

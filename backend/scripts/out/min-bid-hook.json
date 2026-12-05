@@ -1,0 +1,41 @@
+{
+ "contract": "MinBidHook",
+ "source": "contracts/src/MinBidHook.sol",
+ "chainId": 11155111,
+ "address": "0x4863fC038995412E443E8815c401d31697F26f0F",
+ "deployer": "0xDBA5784E44747be4Fa87605526733861711160CD",
+ "deployTx": "0xc69a69ab6b3fe87e3416b4de57a45f0e7e2ab97f4da6da7ad91f09ff922695f9",
+ "block": 12271251,
+ "gasUsed": 1841542,
+ "minBidAmountMicroUsdc": "1000000",
+ "requireEoaOwner": true,
+ "runtimeCodeBytes": 1055,
+ "codehash": "0xeeced4302d2f21470f26ee8d801cc3ec6a52bf5584098c0cdb1ea93e8b349abc",
+ "change": "Rejects HIP-583 long-zero owners (leftmost 12 bytes zero) when requireEoaOwner is set",
+ "longZeroCheck": "eth_call validate(owner=origin=0x...6f9bbc) reverts OwnerNotEOA 0x8f2ca1c3",
+ "deployedAt": "2026-12-04T18:59:36Z",
+ "etherscan": "https://sepolia.etherscan.io/address/0x4863fC038995412E443E8815c401d31697F26f0F",
+ "superseded": [
+  {
+   "contract": "MinBidHook",
+   "source": "contracts/src/MinBidHook.sol",
+   "chainId": 11155111,
+   "address": "0xe01459f2305524b7ea95DE5Ba910EdD43C882953",
+   "deployer": "0xDBA5784E44747be4Fa87605526733861711160CD",
+   "deployTx": "0x788360f843ee2932fd5af80b2bd53be019494802b5bb2756a0ab35386754194a",
+   "block": 12269463,
+   "gasUsed": 1792056,
+   "minBidAmountMicroUsdc": "1000000",
+   "requireEoaOwner": true,
+   "runtimeCodeBytes": 1023,
+   "codehash": "0x803f0e2ad696e8f908a34144438e592fad2d593dec26557a4c75079fc7a07b13",
+   "failedAttempt": {
+    "tx": "0x1cd7710b250d4d82d9f5c0a219ede31c950040d503528376080fdbd39f697536",
+    "reason": "out of gas: forge local simulation estimated 359676, node estimate 1807446"
+   },
+   "deployedAt": "2026-12-04T12:20:02Z",
+   "etherscan": "https://sepolia.etherscan.io/address/0xe01459f2305524b7ea95DE5Ba910EdD43C882953",
+   "supersededReason": "accepted long-zero owners as tx.origin"
+  }
+ ]
+}

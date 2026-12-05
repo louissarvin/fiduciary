@@ -1,0 +1,123 @@
+{
+  "network": "hedera-testnet",
+  "caseId": "usdc-proof-1796449450641",
+  "ranAt": "2026-12-05T05:44:10.641Z",
+  "txs": [
+    {
+      "label": "deploy SuccessorShares",
+      "hash": "0x7f9d9f0d2d14d6ea6433c4209869a3ebf6c7e9bf53e5b5ba3675a19070da2e3f",
+      "hederaTxId": "0.0.7314364-1796449445-568066584",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796449453.754705667"
+    },
+    {
+      "label": "factory.create (USDC CCA)",
+      "hash": "0x6f2eec03f10ba34b632f1b3c7b7a6039463cb937bd547d6242f9c4cde9a62ae8",
+      "hederaTxId": "0.0.7314364-1796449457-634094863",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796449462.450803368"
+    },
+    {
+      "label": "fund auction",
+      "hash": "0xac4634a0b5d0beb8fcaf6e63c802fb36cc1d6d87475d1a6f27d88ea2785c1ea0",
+      "hederaTxId": "0.0.7314364-1796449463-177839003",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796449468.919092197"
+    },
+    {
+      "label": "onTokensReceived",
+      "hash": "0x9c79b761c40a8e0d082501d291d58dc4f8509fd5296a113831dd9177a3b32035",
+      "hederaTxId": "0.0.7314364-1796449468-915362512",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796449474.648910516"
+    },
+    {
+      "label": "final checkpoint",
+      "hash": "0xa5afbec8bc20f31fb210affd907dc37162cd9488c71c5a78b1b5323261fb481b",
+      "hederaTxId": "0.0.7314364-1796449702-731549635",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796449707.641903533"
+    },
+    {
+      "label": "sweepUnsoldTokens",
+      "hash": "0xe74f18d715ddf77d3287521da4eeef96a72e5286bc5c8d786e11ce7bb50b7fb6",
+      "hederaTxId": "0.0.7314364-1796449706-649485713",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796449714.093826503"
+    }
+  ],
+  "currency": {
+    "address": "0x0000000000000000000000000000000000068cda",
+    "kind": "USD_STABLE",
+    "decimals": 6,
+    "symbol": "USDC"
+  },
+  "factory": "0x380bc54F14dFa24B077a477b54cDA044936566e7",
+  "create": {
+    "supply": "10000000000000000000",
+    "durationBlocks": "90",
+    "floorMicroPerShare": "100000",
+    "shares": "0x965d430c7b6a38c8743c00c1c501ae8b1011ac09",
+    "sharesTx": "0x7f9d9f0d2d14d6ea6433c4209869a3ebf6c7e9bf53e5b5ba3675a19070da2e3f",
+    "gasUsed": "4528690",
+    "configData": "0x00000000000000000000000000000000000000000000000000000000000000200000000000000000000000000000000000000000000000000000000000068cda000000000000000000000000dba5784e44747be4fa87605526733861711160cd000000000000000000000000dba5784e44747be4fa87605526733861711160cd00000000000000000000000000000000000000000000000000000000029ea17800000000000000000000000000000000000000000000000000000000029ea1d200000000000000000000000000000000000000000000000000000000029ea1d200000000000000000000000000000000000000000000000000000734aca5f622000000000000000000000000623dbb789a2168b395b728e61d0e935d4e0db735000000000000000000000000000000000000000000000000001c25c2684974d000000000000000000000000000000000000000000000000000000000000f423f0000000000000000000000000000000000000000000000000000000000000160000000000000000000000000000000000000000000000000000000000000001001b207000000005901b211000000000100000000000000000000000000000000",
+    "startBlock": "43950456",
+    "endBlock": "43950546",
+    "floorQ96": "7922816251426000",
+    "requiredRaisedMicro": "999999",
+    "validationHook": "0x623Dbb789A2168B395b728E61d0e935D4e0DB735",
+    "factory": "0x380bc54F14dFa24B077a477b54cDA044936566e7",
+    "auction": "0x544E517FfD97d0c7a1d528d0a4128E8096779FCd",
+    "createTx": "0x6f2eec03f10ba34b632f1b3c7b7a6039463cb937bd547d6242f9c4cde9a62ae8",
+    "fundTx": "0xac4634a0b5d0beb8fcaf6e63c802fb36cc1d6d87475d1a6f27d88ea2785c1ea0",
+    "armTx": "0x9c79b761c40a8e0d082501d291d58dc4f8509fd5296a113831dd9177a3b32035"
+  },
+  "auction": {
+    "address": "0x544E517FfD97d0c7a1d528d0a4128E8096779FCd",
+    "contractId": "0.0.11740453",
+    "evmAddress": "0x544e517ffd97d0c7a1d528d0a4128e8096779fcd",
+    "adminKey": {
+      "_type": "ProtobufEncoded",
+      "key": "0a0518a5cacc05"
+    },
+    "autoRenewAccount": null,
+    "maxAutomaticTokenAssociations": -1
+  },
+  "usdcSimulation": {
+    "auction": {
+      "to": "0x544E517FfD97d0c7a1d528d0a4128E8096779FCd",
+      "ok": true,
+      "result": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    "controlCanonicalAuction": {
+      "to": "0xC1D45F9b6340CdAf84BC7518D3905a218f7e27C7",
+      "ok": false,
+      "error": "Execution reverted with reason: [Request ID: 446d8749-fbcc-4713-b65e-0c72f2c3c8d1] CONTRACT_REVERT_EXECUTED, TOKEN_NOT_ASSOCIATED_TO_ACCOUNT."
+    }
+  },
+  "bidsAtEnd": "0",
+  "settle": {
+    "exits": {},
+    "claims": {},
+    "fills": [],
+    "fillSource": "BidExited",
+    "cursor": "0",
+    "finalCheckpointTx": "0xa5afbec8bc20f31fb210affd907dc37162cd9488c71c5a78b1b5323261fb481b",
+    "gasUsed": "260125",
+    "finalPriceQ96": "7922816251426000",
+    "graduated": false,
+    "totalSupply": "10000000000000000000",
+    "bidCount": "0",
+    "proceedsMicro": "0",
+    "sweepCurrencyTx": "0x",
+    "sweepTokensTx": "0xe74f18d715ddf77d3287521da4eeef96a72e5286bc5c8d786e11ce7bb50b7fb6",
+    "winner": null,
+    "winnerTokens": "0",
+    "largest": null,
+    "noWinnerReason": "auction did not reach its required raise; bids refunded",
+    "done": true
+  },
+  "result": {
+    "graduated": false,
+    "winner": null,
+    "noWinnerReason": "auction did not reach its required raise; bids refunded",
+    "auctionShares": "0",
+    "trusteeShares": "10000000000000000000",
+    "supply": "10000000000000000000"
+  },
+  "trusteeHbarSpentThisRun": 9.242412950000016
+}

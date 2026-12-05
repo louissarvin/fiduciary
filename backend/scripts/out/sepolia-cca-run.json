@@ -1,0 +1,45 @@
+{
+  "mode": "sepolia",
+  "caseId": "smokemx7uofwz",
+  "ranAt": "2026-12-03T18:04:39.686Z",
+  "trustee": "0xDBA5784E44747be4Fa87605526733861711160CD",
+  "bidder": "0x6131Af4982AA6E089dC30B93a9f932F3e4A9FDfc",
+  "shares": "0xbcde32e43e48340fc6851d330e40361004ba1bcb",
+  "auction": "0xe2BaB56BDA86C28744385f5aF0E3caa12706A5F8",
+  "startBlock": "12264472",
+  "endBlock": "12264522",
+  "floorQ96": "39614081257130000",
+  "txs": {
+    "deployShares": "0x1e6bc37bbff1e2d1f2ca124cef191d8043648bd130b835f6a1e4a01dad91a5b6",
+    "create": "0xc7a827ccef5e8857ead7dc804f9050a30003ed38f54c7bbda8787fc6fb370a41",
+    "fund": "0xa769b6ea5ead8cf9c5f5120a2578fea42493d729ac8b35a0ee2fbc6b601bf05d",
+    "arm": "0x8574b33cb491089948c0f2ec14a3f78c53d1e6497dbaa250d102364ea07f551c",
+    "bid": [
+      "0x9e7240f64519e7c120b56be1dc5a19ff6dde5da731400cc06f10dcb018f77d4b",
+      "0x47e8fb1a08cf1bda37b135969e81833f7d18f46363b7a0117041ad5756b10840",
+      "0x2f125d9270c99b9aec4ec3d2095fe1eb4189a7e72e945afcbdbccf317873707e"
+    ],
+    "finalCheckpoint": "0x1debc0151d4cc85b2e22963fa02dc426efab9f7e7b73049e90cf5c289a2ef5fe",
+    "exits": {
+      "0": "0x5bfa55d000541c5a996d60433af0180c00e7a872fbb839cfdf871a7d74e05a91"
+    },
+    "claims": {
+      "0": "0x6568f375f9f94267c91a4d0ea3b5f8287bf41ff1bbf8f1b8b6e86bb7f2d088f9"
+    },
+    "sweepCurrency": "0xcee8f745bad255783d5b82adff9f2364ae32cdbedf4131a53287cabde45b910f",
+    "sweepUnsoldTokens": "0xea25a1cfc2b69a16fa9bf2d4691b56fe113af1b954d0ca13db89840778c03b4f"
+  },
+  "finalPriceMicroUsdc": "500000",
+  "proceedsMicroUsdc": "4999999",
+  "trusteeUsdcDelta": "4999999",
+  "winner": "0x6131Af4982AA6E089dC30B93a9f932F3e4A9FDfc",
+  "winnerShares": "10000000000000547481",
+  "fills": [
+    {
+      "id": "0",
+      "owner": "0x6131Af4982AA6E089dC30B93a9f932F3e4A9FDfc",
+      "tokensFilled": "10000000000000547481"
+    }
+  ],
+  "trusteeGasWei": "117123074559"
+}

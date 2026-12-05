@@ -1,0 +1,283 @@
+{
+  "network": "hedera-testnet",
+  "chainId": 296,
+  "ranAt": "2026-12-04T12:28:59.120Z",
+  "caseId": "hederamx8yiwij",
+  "disclosure": "Currency is tUSD, a self-issued 6-dp ERC-20 test token deployed for this run (no testnet USDC available). Bidders are TRUSTEE (also the seller) and HAIKU_OWNER.",
+  "contracts": {
+    "factory": "0x000000001F26a0044BaA66024e7b6599c61963F8",
+    "lens": "0xc3C65F5453A3674aDb693cbdA3C842545cD30f53",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "tUSD": "0x557bd1524156d97a86fa87273e197a0d1981776f",
+    "shares": "0x322bce49a42ee061894105b3be9acf1063548f8f",
+    "auction": "0xCd208a827C276Ded8b5cFa767b6925d421Ba4Cf9",
+    "hashscan": {
+      "factory": "https://hashscan.io/testnet/contract/0x000000001F26a0044BaA66024e7b6599c61963F8",
+      "lens": "https://hashscan.io/testnet/contract/0xc3C65F5453A3674aDb693cbdA3C842545cD30f53",
+      "permit2": "https://hashscan.io/testnet/contract/0x000000000022D473030F116dDEE9F6B43aC78BA3",
+      "tUSD": "https://hashscan.io/testnet/contract/0x557bd1524156d97a86fa87273e197a0d1981776f",
+      "shares": "https://hashscan.io/testnet/contract/0x322bce49a42ee061894105b3be9acf1063548f8f",
+      "auction": "https://hashscan.io/testnet/contract/0xCd208a827C276Ded8b5cFa767b6925d421Ba4Cf9"
+    }
+  },
+  "params": {
+    "supply": "100000000000000000000",
+    "floorMicroPerShare": "500000",
+    "floorQ96": "39614081257130000",
+    "requiredCurrencyRaised": "49999999",
+    "startBlock": "43919997",
+    "endBlock": "43920037",
+    "bids": [
+      {
+        "who": "owner",
+        "amount": "50000000",
+        "maxMicro": "1200000",
+        "bidId": "0"
+      },
+      {
+        "who": "trustee",
+        "amount": "50000000",
+        "maxMicro": "800000",
+        "bidId": "1"
+      }
+    ]
+  },
+  "result": {
+    "finalPriceMicroPerShare": "800000",
+    "graduated": true,
+    "currencyRaised": "77428571",
+    "proceedsSwept": "77428571",
+    "unsoldTokensSwept": "0",
+    "fills": [
+      {
+        "id": "0",
+        "owner": "0x195bB591B771d4BfBeB3167D2E358B5A5EF039bF",
+        "tokensFilled": "65714285714288842706",
+        "refunded": "0"
+      },
+      {
+        "id": "1",
+        "owner": "0xDBA5784E44747be4Fa87605526733861711160CD",
+        "tokensFilled": "34285714285711157293",
+        "refunded": "22571428"
+      }
+    ],
+    "sharesTrustee": "34285714285711157293",
+    "sharesOwner": "65714285714288842706",
+    "hbarSpent": {
+      "trustee": 11.08765878,
+      "owner": 0.92540379
+    }
+  },
+  "txs": [
+    {
+      "label": "deploy tUSD",
+      "from": "trustee",
+      "hash": "0x5f5f4754ec1f4389ecf457fbb62cc21d8e19a59d3338b922827e2bba332ff2c7",
+      "gasUsed": "587149",
+      "hbar": 1.03925373,
+      "block": "43919967",
+      "hederaTxId": "0.0.7314364-1796387128-108170414",
+      "consensusTimestamp": "1796387132.758816068",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387132.758816068"
+    },
+    {
+      "label": "tUSD to owner",
+      "from": "trustee",
+      "hash": "0xf88e6309c570fbb176ba010e7eb62a23f23a2114810e5e3235a130464cc70090",
+      "gasUsed": "51578",
+      "hbar": 0.09129306,
+      "block": "43919971",
+      "hederaTxId": "0.0.7314364-1796387135-871883197",
+      "consensusTimestamp": "1796387142.492932816",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387142.492932816"
+    },
+    {
+      "label": "deploy SuccessorShares",
+      "from": "trustee",
+      "hash": "0xc040a246eb32be4b99c127d5e29d332afcf3abf6d8f44bfd2cef1689787fb4eb",
+      "gasUsed": "574671",
+      "hbar": 1.01716767,
+      "block": "43919973",
+      "hederaTxId": "0.0.7314364-1796387142-214282403",
+      "consensusTimestamp": "1796387146.559287104",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387146.559287104"
+    },
+    {
+      "label": "factory.create",
+      "from": "trustee",
+      "hash": "0x4e8e7e2bc375c07ef4489aebb6b7f16d4b1d0850b7adc3c9fdf797b36ae41176",
+      "gasUsed": "3856622",
+      "hbar": 6.82622094,
+      "block": "43919977",
+      "hederaTxId": "0.0.7314364-1796387149-645483887",
+      "consensusTimestamp": "1796387153.099242577",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387153.099242577"
+    },
+    {
+      "label": "fund auction",
+      "from": "trustee",
+      "hash": "0xba9b9bebf6a954ceeaedef362b0c0d16fe6e72176e34e34502cb225fcbdd9b44",
+      "gasUsed": "46826",
+      "hbar": 0.08288202,
+      "block": "43919980",
+      "hederaTxId": "0.0.7314364-1796387156-948058749",
+      "consensusTimestamp": "1796387160.359089019",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387160.359089019"
+    },
+    {
+      "label": "onTokensReceived",
+      "from": "trustee",
+      "hash": "0xf394b6d41f2d3d59045b22745a0d764c35f00dd9854cc650f8621db1f3887499",
+      "gasUsed": "50307",
+      "hbar": 0.08904339,
+      "block": "43919983",
+      "hederaTxId": "0.0.7314364-1796387160-513275244",
+      "consensusTimestamp": "1796387166.250467841",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387166.250467841"
+    },
+    {
+      "label": "owner tUSD.approve(Permit2)",
+      "from": "owner",
+      "hash": "0x32408f26824b4605f373e36d7a4c68e17ba67c880681425f22386a77c4c016a4",
+      "gasUsed": "46619",
+      "hbar": 0.08251563,
+      "block": "43919987",
+      "hederaTxId": "0.0.7314364-1796387167-202450286",
+      "consensusTimestamp": "1796387173.498761908",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387173.498761908"
+    },
+    {
+      "label": "owner Permit2.approve(auction)",
+      "from": "owner",
+      "hash": "0xcc59e7af9d18d53313eb77b1ba9a01dda8af9134d61c982faff044448bea3333",
+      "gasUsed": "47602",
+      "hbar": 0.08425554,
+      "block": "43919990",
+      "hederaTxId": "0.0.7314364-1796387177-368255568",
+      "consensusTimestamp": "1796387180.939239094",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387180.939239094"
+    },
+    {
+      "label": "trustee tUSD.approve(Permit2)",
+      "from": "trustee",
+      "hash": "0x7455eebb79473a2a78225c83af77045db7e95589bb912d7ec459043c31af0fae",
+      "gasUsed": "46619",
+      "hbar": 0.08251563,
+      "block": "43919993",
+      "hederaTxId": "0.0.7314364-1796387180-476317127",
+      "consensusTimestamp": "1796387187.479005027",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387187.479005027"
+    },
+    {
+      "label": "trustee Permit2.approve(auction)",
+      "from": "trustee",
+      "hash": "0xcb997afe9c383d4f4a0c02f92138e09d9f823fa3ea2474362a776f26ed260588",
+      "gasUsed": "47602",
+      "hbar": 0.08425554,
+      "block": "43919995",
+      "hederaTxId": "0.0.7314364-1796387184-437973987",
+      "consensusTimestamp": "1796387191.781912474",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387191.781912474"
+    },
+    {
+      "label": "owner submitBid",
+      "from": "owner",
+      "hash": "0xa5ff88343040afbd8affd30bcd47a1acab9ff6cf5711255e896b1c9774cb70b1",
+      "gasUsed": "428606",
+      "hbar": 0.75863262,
+      "block": "43920002",
+      "hederaTxId": "0.0.7314364-1796387201-227447455",
+      "consensusTimestamp": "1796387204.579230105",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387204.579230105"
+    },
+    {
+      "label": "trustee submitBid",
+      "from": "trustee",
+      "hash": "0x2871c0b8448abbff2a6bfb6f3bc6d14e7d2d8fd97f4c0a8e8d849dc97cf2fca8",
+      "gasUsed": "363960",
+      "hbar": 0.6442092,
+      "block": "43920005",
+      "hederaTxId": "0.0.7314364-1796387205-446582083",
+      "consensusTimestamp": "1796387211.610020104",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387211.610020104"
+    },
+    {
+      "label": "final checkpoint",
+      "from": "trustee",
+      "hash": "0xeb6e52367f468adcdca11c7d17428da2b0b217b0a8d11a9c5cf22d16eb9d0029",
+      "gasUsed": "188220",
+      "hbar": 0.3331494,
+      "block": "43920040",
+      "hederaTxId": "0.0.7314364-1796387279-608813711",
+      "consensusTimestamp": "1796387282.890133104",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387282.890133104"
+    },
+    {
+      "label": "sweepCurrency",
+      "from": "trustee",
+      "hash": "0xf8cf94d720092900ef7a4d5c816642ff8e4e0bcbb54c60a4362347140b227f74",
+      "gasUsed": "65927",
+      "hbar": 0.11669079,
+      "block": "43920043",
+      "hederaTxId": "0.0.7314364-1796387282-421455672",
+      "consensusTimestamp": "1796387288.699095571",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387288.699095571"
+    },
+    {
+      "label": "sweepUnsoldTokens",
+      "from": "trustee",
+      "hash": "0x6795f0a9b7210f36b27048e5a65cfe19b5a00ab2f4a7fd92227ecef3a56fe6f2",
+      "gasUsed": "51894",
+      "hbar": 0.09185238,
+      "block": "43920046",
+      "hederaTxId": "0.0.7314364-1796387287-428952546",
+      "consensusTimestamp": "1796387294.698910931",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387294.698910931"
+    },
+    {
+      "label": "exitBid 0",
+      "from": "trustee",
+      "hash": "0x5d6c67f809f7a57703b4d6a7cff36f066b868ef36648f2f59e84c87eac763fc9",
+      "gasUsed": "85087",
+      "hbar": 0.15060399,
+      "block": "43920049",
+      "hederaTxId": "0.0.7314364-1796387293-778498057",
+      "consensusTimestamp": "1796387301.059026646",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387301.059026646"
+    },
+    {
+      "label": "exitPartiallyFilledBid 1",
+      "from": "trustee",
+      "hash": "0xd4df669fcb906db32d6823bde676ad91bd1a8ca6970c332ee39f10263c2b014c",
+      "gasUsed": "109294",
+      "hbar": 0.19345038,
+      "block": "43920053",
+      "hederaTxId": "0.0.7314364-1796387302-059664393",
+      "consensusTimestamp": "1796387308.842809829",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387308.842809829"
+    },
+    {
+      "label": "claimTokensBatch trustee",
+      "from": "trustee",
+      "hash": "0xe677a3000791f003b65368f861723d0376c9e9db735f08d9348a0fc4b044cf04",
+      "gasUsed": "69235",
+      "hbar": 0.12254595,
+      "block": "43920056",
+      "hederaTxId": "0.0.7314364-1796387310-243583611",
+      "consensusTimestamp": "1796387314.572845591",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387314.572845591"
+    },
+    {
+      "label": "claimTokensBatch owner",
+      "from": "trustee",
+      "hash": "0xdac0989a3558f7656a31ab29e5d4c6e51690b54df4a5532295581fe8de552d99",
+      "gasUsed": "69223",
+      "hbar": 0.12252471,
+      "block": "43920059",
+      "hederaTxId": "0.0.7314364-1796387318-020501278",
+      "consensusTimestamp": "1796387321.399057914",
+      "hashscan": "https://hashscan.io/testnet/transaction/1796387321.399057914"
+    }
+  ]
+}
