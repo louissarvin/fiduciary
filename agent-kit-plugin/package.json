@@ -1,0 +1,41 @@
+{
+  "name": "fiduciary-agent-kit-plugin",
+  "version": "0.1.0",
+  "description": "Hedera Agent Kit plugin: buy a Fiduciary audit or premortem, enroll in a Chapter living will, file creditor claims; paid over x402 on Hedera testnet",
+  "type": "module",
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist", "README.md"],
+  "sideEffects": false,
+  "keywords": ["hedera", "hedera-agent-kit", "hak-plugin", "x402", "ai-agents", "erc-8004", "audit"],
+  "scripts": {
+    "typecheck": "tsc",
+    "test": "bun test",
+    "build": "tsc -p tsconfig.build.json",
+    "prepublishOnly": "bun run typecheck && bun test && bun run build",
+    "live:audit": "bun scripts/live-audit.ts",
+    "live:premortem": "bun scripts/live-premortem.ts",
+    "dry:enroll": "bun scripts/dry-run-enroll.ts"
+  },
+  "peerDependencies": {
+    "@hashgraph/hedera-agent-kit": "^4.1.0",
+    "@hiero-ledger/sdk": "^2.90.1",
+    "zod": "^4.6.7"
+  },
+  "dependencies": {
+    "@x402/core": "2.31.0",
+    "@x402/fetch": "2.31.0",
+    "@x402/hedera": "2.31.0"
+  },
+  "devDependencies": {
+    "@hashgraph/hedera-agent-kit": "4.2.0",
+    "@hiero-ledger/sdk": "2.90.1",
+    "@types/bun": "1.4.4",
+    "typescript": "5.9.3",
+    "zod": "4.6.7"
+  }
+}
