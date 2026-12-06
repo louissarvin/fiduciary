@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: backend
+    # Placeholders that only satisfy the zod schema in src/config/main-config.ts; nothing here is a secret.
+    # Account and topic ids are public testnet ids the books and audit fixtures are keyed to.
+    env:
+      NODE_ENV: test
+      WORKERS_ENABLED: "false"
+      DATABASE_URL: postgresql://ci:ci@127.0.0.1:1/ci
+      JWT_SECRET: ci-placeholder-jwt-secret-not-real-0000
+      HEDERA_NETWORK: testnet
+      AUDITOR_ACCOUNT_ID: 0.0.10349659
+      AUDITOR_PRIVATE_KEY: "1111111111111111111111111111111111111111111111111111111111111111"
+      TRUSTEE_ACCOUNT_ID: 0.0.10349667
+      TRUSTEE_PRIVATE_KEY: "2222222222222222222222222222222222222222222222222222222222222222"
+      HCS_LEDGER_TOPIC_ID: 0.0.11716545
+      HCS_OPINIONS_TOPIC_ID: 0.0.11716546
+      GROQ_API_KEY: ci-placeholder
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      # No database needed; prisma.config.ts tolerates an unreachable DATABASE_URL.
+      - run: bunx prisma generate
+      - run: bun run typecheck
+      # cca.fork.test.ts skips itself without FORK_RPC_URL.
+      - run: bun test
+
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: contracts
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: foundry-rs/foundry-toolchain@dba66c27052e63476d886f22216e119ba7e615bf # v1.9.2
+        with:
+          version: v1.8.3
+      # Installs the versions and checksums recorded in soldeer.lock.
+      - run: forge soldeer install
+      - run: forge build
+      # Fork suites need SEPOLIA_RPC_URL; excluded here so CI never touches a network.
+      - run: forge test --no-match-path 'test/*.fork.t.sol'
+
+  demo-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: demo-agent
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      # scripts/enroll-via-plugin.ts imports ../agent-kit-plugin/src, so tsc needs its deps too.
+      - run: bun install --frozen-lockfile
+        working-directory: agent-kit-plugin
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+
+  agent-kit-plugin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: agent-kit-plugin
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.4.5
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - run: bun run build
