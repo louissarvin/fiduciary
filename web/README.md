@@ -143,7 +143,18 @@ bun run dev                                   # http://localhost:3200
 bun run build && PORT=3300 node .output/server/index.mjs
 ```
 
-`vercel.json` rewrites every path to the app for a static host.
+## Deploy
+
+Live at [fiduciary-eta.vercel.app](https://fiduciary-eta.vercel.app), Vercel project `fiduciary`, root directory `web/`. Nitro detects Vercel at build time and emits the Build Output API (SSR function plus static assets), so `vercel.json` only pins the Bun install and build commands.
+
+```bash
+vercel link --project fiduciary
+vercel env add VITE_API_URL production          # public backend URL
+vercel env add VITE_WALLETCONNECT_PROJECT_ID production
+vercel deploy --prod
+```
+
+The backend allows any origin while `NODE_ENV=development`. With `NODE_ENV=production`, add `https://fiduciary-eta.vercel.app` to `WEB_URL` or `WEB_ORIGINS` in `backend/.env`.
 
 ## Tests
 

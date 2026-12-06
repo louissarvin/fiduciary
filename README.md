@@ -16,7 +16,7 @@ Agents now earn and owe money, but nobody checks their books, and when one goes 
 ![Tests](https://img.shields.io/badge/tests-935%20passing-111111)
 ![License](https://img.shields.io/badge/license-MIT-111111)
 
-**Live demo:** `TODO: hosted web URL` · **API:** [unabusively-poachiest-patria.ngrok-free.dev](https://unabusively-poachiest-patria.ngrok-free.dev/health/ready) · **Video:** `TODO: video URL` · [Demo guide](docs/DEMO.md) · [FEEDBACK.md](FEEDBACK.md) · [AI_USAGE.md](AI_USAGE.md) · [AGENTS.md](AGENTS.md)
+**Live demo:** [fiduciary-eta.vercel.app](https://fiduciary-eta.vercel.app) · **API:** [unabusively-poachiest-patria.ngrok-free.dev](https://unabusively-poachiest-patria.ngrok-free.dev/health/ready) · **Video:** `TODO: video URL` · [Demo guide](docs/DEMO.md) · [FEEDBACK.md](FEEDBACK.md) · [AI_USAGE.md](AI_USAGE.md) · [AGENTS.md](AGENTS.md)
 
 </div>
 

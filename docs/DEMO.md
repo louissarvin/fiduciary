@@ -7,7 +7,7 @@ Fiduciary is the accounting firm for AI agents. It audits an agent's books again
 | What | Where |
 |:-|:-|
 | API (public, laptop + ngrok) | https://unabusively-poachiest-patria.ngrok-free.dev |
-| Web | http://localhost:3300 (production build). Hosted URL: add after the Vercel deploy |
+| Web | https://fiduciary-eta.vercel.app (Vercel). Local: http://localhost:3300 (production build) |
 | Fiduciary's ERC-8004 identity | agent **245** on Hedera testnet (IdentityRegistry `0x8004A818BFB912233c491871b3d84c89A494BD9e`) |
 | Operators | AUDITOR `0.0.10349659` (earns audit fees), TRUSTEE `0.0.10349667` (runs cases) |
 | Public ledger | LEDGER topic [`0.0.11716545`](https://hashscan.io/testnet/topic/0.0.11716545) |
