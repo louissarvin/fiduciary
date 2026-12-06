@@ -22,7 +22,8 @@ import {
   formatUsdc,
   humanize,
 } from '@/utils/format'
-import { hashscan } from '@/utils/hashscan'
+import { hashscan, normalizeTxId } from '@/utils/hashscan'
+import { transactionResult } from '@/lib/mirror/client'
 import { cnm } from '@/utils/style'
 import { pageMeta } from '@/lib/seo'
 
@@ -177,6 +178,14 @@ function CaseBody({ c }: { c: CaseDetail }) {
   const timeline = useStagger<HTMLOListElement>(events.length)
   const reasons = c.triggerDetail?.reasons ?? []
   const wf = c.closeResult?.waterfall
+  const closeId = c.closeTxId ? normalizeTxId(c.closeTxId) : null
+  // The first mirror row for a batch id is the outer ATOMICBATCH; HashScan only opens it by its timestamp.
+  const batch = useQuery({
+    queryKey: ['tx', closeId],
+    queryFn: ({ signal }) => transactionResult(closeId!, signal),
+    enabled: !!closeId,
+    staleTime: Infinity,
+  })
 
   return (
     <>
@@ -429,7 +438,11 @@ function CaseBody({ c }: { c: CaseDetail }) {
                 <span className="label">Batch transaction</span>
                 {c.closeTxId && (
                   <ChainLink
-                    href={hashscan.tx(c.closeTxId)}
+                    href={
+                      (batch.data &&
+                        hashscan.consensus(batch.data.consensus_timestamp)) ??
+                      hashscan.tx(c.closeTxId)
+                    }
                     className="text-xs"
                   >
                     view on HashScan

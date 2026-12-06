@@ -30,6 +30,9 @@ export const hashscan = {
     if (n) return at('transaction', n)
     return HEDERA_ID.test(topic) ? at('topic', topic) : null
   },
+  /** By consensus timestamp: the only form HashScan opens for a HIP-551 batch, whose id it shares with its inners. */
+  consensus: (ts: string) =>
+    CONSENSUS_TS.test(ts) ? at('transaction', ts) : null,
   tx: (id: string) => {
     const n = normalizeTxId(id)
     return n ? at('transaction', n) : null
